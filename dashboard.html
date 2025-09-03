@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Email Support Dashboard</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #ddd; }
+        th { background: #f2f2f2; }
+        .urgent { color: red; font-weight: bold; }
+        .not-urgent { color: green; }
+    </style>
+</head>
+<body>
+    <h1>Email Support Dashboard</h1>
+    <table>
+        <tr>
+            <th>Sender</th>
+            <th>Subject</th>
+            <th>Sentiment</th>
+            <th>Priority</th>
+            <th>Body</th>
+        </tr>
+        {% for email in emails %}
+        <tr>
+            <td>{{ email.sender }}</td>
+            <td>{{ email.subject }}</td>
+            <td>{{ email.sentiment }}</td>
+            <td class="{{ 'urgent' if email.priority=='Urgent' else 'not-urgent' }}">{{ email.priority }}</td>
+            <td>{{ email.body }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
